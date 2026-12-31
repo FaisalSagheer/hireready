@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* HireReady colours, the same as the original practice app.
+   @theme turns each one into Tailwind classes: bg-panel, text-sun, border-line... */
+@theme {
+  --color-bg: #0b1433;
+  --color-panel: #131f4a;
+  --color-deep: #0a1230;
+  --color-line: #24336b;
+  --color-ink: #eef1ff;
+  --color-dim: #a9b3db;
+  --color-blue: #3b4fd8;
+  --color-teal: #4fc1c6;
+  --color-sun: #f7e463;
+  --color-red: #e8452c;
+  --color-mid: #f0a64a;
+
+  --font-display: var(--font-red-hat-display), system-ui, sans-serif;
+  --font-sans: var(--font-red-hat-text), system-ui, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}

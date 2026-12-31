@@ -28,7 +28,21 @@ services:
       db:
         condition: service_healthy   # wait until MySQL accepts connections
 
-  # web (Next.js) is added in Step 6
+  web:
+    build: ./web
+    environment:
+      # The browser calls the API, so this is the address as seen from your machine
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      API_URL_INTERNAL: http://api:8000   # for Server Components (Step 1B exercise)
+      WATCHPACK_POLLING: "true"   # file watching works through Docker volumes
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web:/app
+      - /app/node_modules         # keep the container's own node_modules
+      - /app/.next
+    depends_on:
+      - api
 
 volumes:
   mysql_data:
